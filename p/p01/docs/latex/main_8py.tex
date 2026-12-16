@@ -1,0 +1,406 @@
+\doxysubsection{main.\+py File Reference}
+\hypertarget{main_8py}{}\label{main_8py}\index{main.py@{main.py}}
+
+
+CISS450 Project p01: an Othello AI.  
+
+
+\doxysubsubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classmain_1_1_search_timeout}{main.\+Search\+Timeout}}
+\begin{DoxyCompactList}\small\item\em Raised by \doxylink{main_8py_af7083af7f429bdcc17e51c06c70774c6}{main.\+alphabeta()} when its time limit runs out. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{main_8py_aeb87638cb0abb63235d9ea413a3bb046}{main.\+opponent}} (color)
+\begin{DoxyCompactList}\small\item\em Returns the color of the other player. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_accec08be81dc3ef4aa825b399019927c}{main.\+on\+\_\+board}} (board\+\_\+size, row, col)
+\begin{DoxyCompactList}\small\item\em Checks whether a square is inside the board. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a35f08cb39cdea448130563d512c16672}{main.\+flips\+\_\+in\+\_\+direction}} (board\+\_\+state, board\+\_\+size, row, col, d\+\_\+row, d\+\_\+col, color)
+\begin{DoxyCompactList}\small\item\em Finds the opponent pieces captured in one direction by a move. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_ad8997df7ac3f3c2af501966003f43ef8}{main.\+get\+\_\+flips}} (board\+\_\+state, board\+\_\+size, row, col, color)
+\begin{DoxyCompactList}\small\item\em Finds every opponent piece a move would flip, in all 8 directions. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a7b587360ed78824c596cbde35f8a231b}{main.\+get\+\_\+actions}} (board\+\_\+state, board\+\_\+size, color)
+\begin{DoxyCompactList}\small\item\em Lists every legal move for a player. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a8e402deef8bf1b27dfadfcba7c84f67a}{main.\+copy\+\_\+board}} (board\+\_\+state)
+\begin{DoxyCompactList}\small\item\em Makes an independent copy of a board. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a011bb55b813bbb69ad45eb7e01441482}{main.\+apply\+\_\+action}} (board\+\_\+state, action, turn)
+\begin{DoxyCompactList}\small\item\em Plays a move and returns the resulting board. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a19f61ec4797f59ae4baadf22f3060d4a}{main.\+random\+\_\+move}} (board\+\_\+state, board\+\_\+size, turn)
+\begin{DoxyCompactList}\small\item\em Picks a random legal move. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_aff58791a5a5430147ffdb1f133f1e16a}{main.\+evaluate}} (board\+\_\+state, board\+\_\+size, me)
+\begin{DoxyCompactList}\small\item\em Scores a board from one player\textquotesingle{}s point of view. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_af7083af7f429bdcc17e51c06c70774c6}{main.\+alphabeta}} (board\+\_\+state, board\+\_\+size, turn, me, depth, alpha, beta, deadline)
+\begin{DoxyCompactList}\small\item\em Scores a board by searching ahead with minimax and alpha-\/beta pruning. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a2b006693a443146179dbc91a44843509}{main.\+get\+\_\+move}} (board\+\_\+size, board\+\_\+state, turn, time\+\_\+left, opponent\+\_\+time\+\_\+left)
+\begin{DoxyCompactList}\small\item\em Chooses the AI\textquotesingle{}s move. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a7a1b49d65920b3a7192d74c55c41f727}{main.\+make\+\_\+start\+\_\+board}} (n)
+\begin{DoxyCompactList}\small\item\em Builds the standard Othello starting position. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{main_8py_a2f75d157f96ad5249efca4bb0c74cc53}{main.\+check}} (name, got, expected)
+\begin{DoxyCompactList}\small\item\em Prints whether a self-\/test passed, and the values if it failed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main_8py_a2321d0d0f16920430597940a5176409c}\label{main_8py_a2321d0d0f16920430597940a5176409c} 
+list {\bfseries main.\+DIRECTIONS}
+\begin{DoxyCompactList}\small\item\em The 8 directions a line of flips can run, as {\ttfamily }(row\+\_\+change, col\+\_\+change) pairs: up-\/left, up, up-\/right, left, right, down-\/left, down, down-\/right. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{main_8py_a3fe74f72c5d36ec42704a273ff20bf90}{main.\+WIN\+\_\+\+SCORE}} = 1000000
+\begin{DoxyCompactList}\small\item\em Score of a won game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+CISS450 Project p01: an Othello AI. 
+
+The tournament website imports this file and calls \doxylink{main_8py_a2b006693a443146179dbc91a44843509}{main.\+get\+\_\+move()} once per turn. Every other function is a helper for \doxylink{main_8py_a2b006693a443146179dbc91a44843509}{main.\+get\+\_\+move()}.
+
+Boards are square lists of lists of single characters: {\ttfamily \textquotesingle{}B\textquotesingle{}} for a black piece, {\ttfamily \textquotesingle{}W\textquotesingle{}} for a white piece and {\ttfamily \textquotesingle{}} \textquotesingle{} for an empty square. The board size varies between games (6x6, 8x8, 10x10, ...). Moves are {\ttfamily }\+[row, col] lists with row 0 at the top and column 0 at the left.
+
+The file must be a single pure-\/\+Python file that runs on Python 2.\+7.
+
+\begin{DoxyAuthor}{Author}
+Brysen Landis 
+\end{DoxyAuthor}
+
+
+\label{main_8py_doc-func-members}
+\Hypertarget{main_8py_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{main_8py_af7083af7f429bdcc17e51c06c70774c6}\index{main.py@{main.py}!alphabeta@{alphabeta}}
+\index{alphabeta@{alphabeta}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{alphabeta()}{alphabeta()}}
+{\footnotesize\ttfamily \label{main_8py_af7083af7f429bdcc17e51c06c70774c6} 
+alphabeta (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{board\+\_\+size}{, }\item[{}]{turn}{, }\item[{}]{me}{, }\item[{}]{depth}{, }\item[{}]{alpha}{, }\item[{}]{beta}{, }\item[{}]{deadline}{}\end{DoxyParamCaption})}
+
+
+
+Scores a board by searching ahead with minimax and alpha-\/beta pruning. 
+
+On the turn of {\ttfamily me}, the search takes the highest-\/scoring move; on the opponent\textquotesingle{}s turn it takes the lowest, assuming the opponent plays their best move. A branch stops being searched once {\ttfamily alpha} \texorpdfstring{$>$}{>}= {\ttfamily beta}, because it cannot change the result.
+
+A player with no legal move passes; the search continues for the other player at the same depth. When neither player can move, the game is over.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board to score. \\
+\hline
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em turn} & Color of the player to move on this board. \\
+\hline
+{\em me} & Color of the AI the score is for. Stays the same throughout the search. \\
+\hline
+{\em depth} & How many more moves to look ahead. At 0 the board is scored with \doxylink{main_8py_aff58791a5a5430147ffdb1f133f1e16a}{main.\+evaluate()}. \\
+\hline
+{\em alpha} & Best score {\ttfamily me} is already guaranteed elsewhere in the search. \\
+\hline
+{\em beta} & Best score the opponent is already guaranteed elsewhere in the search. \\
+\hline
+{\em deadline} & {\ttfamily time.\+time()} value at which the search must stop. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The board\textquotesingle{}s score for {\ttfamily me}. A finished game scores \doxylink{main_8py_a3fe74f72c5d36ec42704a273ff20bf90}{main.\+WIN\+\_\+\+SCORE} for a win, minus \doxylink{main_8py_a3fe74f72c5d36ec42704a273ff20bf90}{main.\+WIN\+\_\+\+SCORE} for a loss and 0 for a tie. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em Search\+Timeout} & The current time is past {\ttfamily deadline}. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{main_8py_a011bb55b813bbb69ad45eb7e01441482}\index{main.py@{main.py}!apply\_action@{apply\_action}}
+\index{apply\_action@{apply\_action}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{apply\_action()}{apply\_action()}}
+{\footnotesize\ttfamily \label{main_8py_a011bb55b813bbb69ad45eb7e01441482} 
+apply\+\_\+action (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{action}{, }\item[{}]{turn}{}\end{DoxyParamCaption})}
+
+
+
+Plays a move and returns the resulting board. 
+
+The original board is left unchanged.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board before the move. \\
+\hline
+{\em action} & The move to play, as {\ttfamily }\+[row, col]. Must be legal. \\
+\hline
+{\em turn} & Color of the player making the move. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new board with the piece placed and all captured pieces flipped. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_a2f75d157f96ad5249efca4bb0c74cc53}\index{main.py@{main.py}!check@{check}}
+\index{check@{check}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{check()}{check()}}
+{\footnotesize\ttfamily \label{main_8py_a2f75d157f96ad5249efca4bb0c74cc53} 
+check (\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{got}{, }\item[{}]{expected}{}\end{DoxyParamCaption})}
+
+
+
+Prints whether a self-\/test passed, and the values if it failed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name of the test. \\
+\hline
+{\em got} & The value the code produced. \\
+\hline
+{\em expected} & The correct value. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{main_8py_a8e402deef8bf1b27dfadfcba7c84f67a}\index{main.py@{main.py}!copy\_board@{copy\_board}}
+\index{copy\_board@{copy\_board}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{copy\_board()}{copy\_board()}}
+{\footnotesize\ttfamily \label{main_8py_a8e402deef8bf1b27dfadfcba7c84f67a} 
+copy\+\_\+board (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{}\end{DoxyParamCaption})}
+
+
+
+Makes an independent copy of a board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board to copy. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A new board; changing it does not change {\ttfamily board\+\_\+state}. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_aff58791a5a5430147ffdb1f133f1e16a}\index{main.py@{main.py}!evaluate@{evaluate}}
+\index{evaluate@{evaluate}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{evaluate()}{evaluate()}}
+{\footnotesize\ttfamily \label{main_8py_aff58791a5a5430147ffdb1f133f1e16a} 
+evaluate (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{board\+\_\+size}{, }\item[{}]{me}{}\end{DoxyParamCaption})}
+
+
+
+Scores a board from one player\textquotesingle{}s point of view. 
+
+The score is the player\textquotesingle{}s piece count minus the opponent\textquotesingle{}s piece count. Positive means {\ttfamily me} is ahead, negative means {\ttfamily me} is behind.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board to score. \\
+\hline
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em me} & Color of the player the score is for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of {\ttfamily me} pieces minus the number of opponent pieces. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_a35f08cb39cdea448130563d512c16672}\index{main.py@{main.py}!flips\_in\_direction@{flips\_in\_direction}}
+\index{flips\_in\_direction@{flips\_in\_direction}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{flips\_in\_direction()}{flips\_in\_direction()}}
+{\footnotesize\ttfamily \label{main_8py_a35f08cb39cdea448130563d512c16672} 
+flips\+\_\+in\+\_\+direction (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{board\+\_\+size}{, }\item[{}]{row}{, }\item[{}]{col}{, }\item[{}]{d\+\_\+row}{, }\item[{}]{d\+\_\+col}{, }\item[{}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Finds the opponent pieces captured in one direction by a move. 
+
+Starting next to ({\ttfamily row}, {\ttfamily col}), walks in the direction ({\ttfamily d\+\_\+row}, {\ttfamily d\+\_\+col}) over a run of opponent pieces. The run is captured only if it is not empty and ends at a piece of the player\textquotesingle{}s own {\ttfamily color}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board. \\
+\hline
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em row} & Row of the square being played. \\
+\hline
+{\em col} & Column of the square being played. \\
+\hline
+{\em d\+\_\+row} & Row step of the direction, -\/1, 0 or 1. \\
+\hline
+{\em d\+\_\+col} & Column step of the direction, -\/1, 0 or 1. \\
+\hline
+{\em color} & Color of the player making the move. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+List of {\ttfamily }\+[row, col] squares that would flip, or an empty list if nothing is captured in this direction. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_a7b587360ed78824c596cbde35f8a231b}\index{main.py@{main.py}!get\_actions@{get\_actions}}
+\index{get\_actions@{get\_actions}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{get\_actions()}{get\_actions()}}
+{\footnotesize\ttfamily \label{main_8py_a7b587360ed78824c596cbde35f8a231b} 
+get\+\_\+actions (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{board\+\_\+size}{, }\item[{}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Lists every legal move for a player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board. \\
+\hline
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em color} & Color of the player to move. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+List of {\ttfamily }\+[row, col] legal moves, in row-\/major order. Empty if the player has no legal move and must pass. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_ad8997df7ac3f3c2af501966003f43ef8}\index{main.py@{main.py}!get\_flips@{get\_flips}}
+\index{get\_flips@{get\_flips}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{get\_flips()}{get\_flips()}}
+{\footnotesize\ttfamily \label{main_8py_ad8997df7ac3f3c2af501966003f43ef8} 
+get\+\_\+flips (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{board\+\_\+size}{, }\item[{}]{row}{, }\item[{}]{col}{, }\item[{}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Finds every opponent piece a move would flip, in all 8 directions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board. \\
+\hline
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em row} & Row of the square being played. \\
+\hline
+{\em col} & Column of the square being played. \\
+\hline
+{\em color} & Color of the player making the move. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+List of {\ttfamily }\+[row, col] squares that would flip. Empty if the square is occupied or the move captures nothing, i.\+e. the move is illegal. 
+\end{DoxyReturn}
+\begin{DoxySeeAlso}{See also}
+\doxylink{main_8py_a35f08cb39cdea448130563d512c16672}{main.\+flips\+\_\+in\+\_\+direction()} 
+\end{DoxySeeAlso}
+\Hypertarget{main_8py_a2b006693a443146179dbc91a44843509}\index{main.py@{main.py}!get\_move@{get\_move}}
+\index{get\_move@{get\_move}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{get\_move()}{get\_move()}}
+{\footnotesize\ttfamily \label{main_8py_a2b006693a443146179dbc91a44843509} 
+get\+\_\+move (\begin{DoxyParamCaption}\item[{}]{board\+\_\+size}{, }\item[{}]{board\+\_\+state}{, }\item[{}]{turn}{, }\item[{}]{time\+\_\+left}{, }\item[{}]{opponent\+\_\+time\+\_\+left}{}\end{DoxyParamCaption})}
+
+
+
+Chooses the AI\textquotesingle{}s move. 
+
+Called by the tournament website once per turn. 
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em board\+\_\+state} & The current board. \\
+\hline
+{\em turn} & The AI\textquotesingle{}s color, {\ttfamily \textquotesingle{}B\textquotesingle{}} or {\ttfamily \textquotesingle{}W\textquotesingle{}}. \\
+\hline
+{\em time\+\_\+left} & The AI\textquotesingle{}s remaining time, in milliseconds. Currently unused. \\
+\hline
+{\em opponent\+\_\+time\+\_\+left} & The opponent\textquotesingle{}s remaining time, in milliseconds. Currently unused. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The chosen {\ttfamily }\+[row, col] move, or None if there is no legal move. 
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Searches a fixed 3 moves ahead with \doxylink{main_8py_af7083af7f429bdcc17e51c06c70774c6}{main.\+alphabeta()} and has no time limit: the deadline passed in is infinite, so \doxylink{classmain_1_1_search_timeout}{main.\+Search\+Timeout} is never raised.
+\end{DoxyNote}
+\begin{DoxyRefDesc}{Todo}
+\item[\doxymbox{\hyperlink{todo__todo000001}{Todo}}]Add iterative deepening and time management. \end{DoxyRefDesc}
+\Hypertarget{main_8py_a7a1b49d65920b3a7192d74c55c41f727}\index{main.py@{main.py}!make\_start\_board@{make\_start\_board}}
+\index{make\_start\_board@{make\_start\_board}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{make\_start\_board()}{make\_start\_board()}}
+{\footnotesize\ttfamily \label{main_8py_a7a1b49d65920b3a7192d74c55c41f727} 
+make\+\_\+start\+\_\+board (\begin{DoxyParamCaption}\item[{}]{n}{}\end{DoxyParamCaption})}
+
+
+
+Builds the standard Othello starting position. 
+
+Used by the self-\/tests. 
+\begin{DoxyParams}{Parameters}
+{\em n} & Number of rows (and columns) on the board. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An {\ttfamily n} x {\ttfamily n} board with the four center pieces placed. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_accec08be81dc3ef4aa825b399019927c}\index{main.py@{main.py}!on\_board@{on\_board}}
+\index{on\_board@{on\_board}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{on\_board()}{on\_board()}}
+{\footnotesize\ttfamily \label{main_8py_accec08be81dc3ef4aa825b399019927c} 
+on\+\_\+board (\begin{DoxyParamCaption}\item[{}]{board\+\_\+size}{, }\item[{}]{row}{, }\item[{}]{col}{}\end{DoxyParamCaption})}
+
+
+
+Checks whether a square is inside the board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em row} & Row index to check. \\
+\hline
+{\em col} & Column index to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if both {\ttfamily row} and {\ttfamily col} are between 0 and {\ttfamily board\+\_\+size} -\/ 1, otherwise False. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_aeb87638cb0abb63235d9ea413a3bb046}\index{main.py@{main.py}!opponent@{opponent}}
+\index{opponent@{opponent}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{opponent()}{opponent()}}
+{\footnotesize\ttfamily \label{main_8py_aeb87638cb0abb63235d9ea413a3bb046} 
+opponent (\begin{DoxyParamCaption}\item[{}]{color}{}\end{DoxyParamCaption})}
+
+
+
+Returns the color of the other player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em color} & The current player\textquotesingle{}s color, {\ttfamily \textquotesingle{}B\textquotesingle{}} or {\ttfamily \textquotesingle{}W\textquotesingle{}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily \textquotesingle{}W\textquotesingle{}} if {\ttfamily color} is {\ttfamily \textquotesingle{}B\textquotesingle{}}, otherwise {\ttfamily \textquotesingle{}B\textquotesingle{}}. 
+\end{DoxyReturn}
+\Hypertarget{main_8py_a19f61ec4797f59ae4baadf22f3060d4a}\index{main.py@{main.py}!random\_move@{random\_move}}
+\index{random\_move@{random\_move}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{random\_move()}{random\_move()}}
+{\footnotesize\ttfamily \label{main_8py_a19f61ec4797f59ae4baadf22f3060d4a} 
+random\+\_\+move (\begin{DoxyParamCaption}\item[{}]{board\+\_\+state}{, }\item[{}]{board\+\_\+size}{, }\item[{}]{turn}{}\end{DoxyParamCaption})}
+
+
+
+Picks a random legal move. 
+
+Not used by \doxylink{main_8py_a2b006693a443146179dbc91a44843509}{main.\+get\+\_\+move()}; kept as a baseline opponent for testing.
+
+
+\begin{DoxyParams}{Parameters}
+{\em board\+\_\+state} & The board. \\
+\hline
+{\em board\+\_\+size} & Number of rows (and columns) on the board. \\
+\hline
+{\em turn} & Color of the player to move. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A random legal {\ttfamily }\+[row, col] move, or None if there is none. 
+\end{DoxyReturn}
+
+
+\label{main_8py_doc-var-members}
+\Hypertarget{main_8py_doc-var-members}
+\doxysubsubsection{Variable Documentation}
+\Hypertarget{main_8py_a3fe74f72c5d36ec42704a273ff20bf90}\index{main.py@{main.py}!WIN\_SCORE@{WIN\_SCORE}}
+\index{WIN\_SCORE@{WIN\_SCORE}!main.py@{main.py}}
+\doxyparagraph{\texorpdfstring{WIN\_SCORE}{WIN\_SCORE}}
+{\footnotesize\ttfamily \label{main_8py_a3fe74f72c5d36ec42704a273ff20bf90} 
+int main.\+WIN\+\_\+\+SCORE = 1000000}
+
+
+
+Score of a won game. 
+
+Larger than any score \doxylink{main_8py_aff58791a5a5430147ffdb1f133f1e16a}{main.\+evaluate()} can return, so the search always prefers a certain win and avoids a certain loss. 

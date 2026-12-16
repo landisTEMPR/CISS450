@@ -1,0 +1,31 @@
+\@ifundefined {etoctocstyle}{\let \etoc@startlocaltoc \@gobble \let \etoc@settocdepth \@gobble \let \etoc@depthtag \@gobble \let \etoc@setlocaltop \@gobble }{}
+\contentsline {section}{\numberline {1}Othello AI: API Reference }{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Entry Point}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Functions by Layer}{2}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Todo List }{2}{section.2}%
+\contentsline {section}{\numberline {3}Class Index}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Class List}{2}{subsection.3.1}%
+\contentsline {section}{\numberline {4}File Index}{2}{section.4}%
+\contentsline {subsection}{\numberline {4.1}File List}{2}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Class Documentation}{2}{section.5}%
+\contentsline {subsection}{\numberline {5.1}main.\discretionary {\mbox {\scriptsize $\DOTSB \leftarrow \joinrel \rhook $}}{}{}Search\discretionary {\mbox {\scriptsize $\DOTSB \leftarrow \joinrel \rhook $}}{}{}Timeout Class Reference}{2}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {5.1.1}Detailed Description}{3}{subsubsection.5.1.1}%
+\contentsline {section}{\numberline {6}File Documentation}{3}{section.6}%
+\contentsline {subsection}{\numberline {6.1}main.\discretionary {\mbox {\scriptsize $\DOTSB \leftarrow \joinrel \rhook $}}{}{}py File Reference}{3}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}Detailed Description}{4}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}Function Documentation}{4}{subsubsection.6.1.2}%
+\contentsline {paragraph}{alphabeta()}{4}{section*.4}%
+\contentsline {paragraph}{apply\_action()}{5}{section*.5}%
+\contentsline {paragraph}{check()}{6}{section*.6}%
+\contentsline {paragraph}{copy\_board()}{6}{section*.7}%
+\contentsline {paragraph}{evaluate()}{6}{section*.8}%
+\contentsline {paragraph}{flips\_in\_direction()}{7}{section*.9}%
+\contentsline {paragraph}{get\_actions()}{8}{section*.10}%
+\contentsline {paragraph}{get\_flips()}{8}{section*.11}%
+\contentsline {paragraph}{get\_move()}{9}{section*.12}%
+\contentsline {paragraph}{make\_start\_board()}{9}{section*.13}%
+\contentsline {paragraph}{on\_board()}{10}{section*.14}%
+\contentsline {paragraph}{opponent()}{10}{section*.15}%
+\contentsline {paragraph}{random\_move()}{10}{section*.16}%
+\contentsline {subsubsection}{\numberline {6.1.3}Variable Documentation}{11}{subsubsection.6.1.3}%
+\contentsline {paragraph}{WIN\_SCORE}{11}{section*.17}%

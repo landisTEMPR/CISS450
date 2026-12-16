@@ -1,0 +1,32 @@
+\indexentry{Othello AI: API Reference@{Othello AI: API Reference}|hyperpage}{1}
+\indexentry{Todo List@{Todo List}|hyperpage}{2}
+\indexentry{main.SearchTimeout@{main.SearchTimeout}|hyperpage}{2}
+\indexentry{main.py@{main.py}|hyperpage}{3}
+\indexentry{main.py@{main.py}!alphabeta@{alphabeta}|hyperpage}{4}
+\indexentry{alphabeta@{alphabeta}!main.py@{main.py}|hyperpage}{4}
+\indexentry{main.py@{main.py}!apply\_action@{apply\_action}|hyperpage}{5}
+\indexentry{apply\_action@{apply\_action}!main.py@{main.py}|hyperpage}{5}
+\indexentry{main.py@{main.py}!check@{check}|hyperpage}{5}
+\indexentry{check@{check}!main.py@{main.py}|hyperpage}{5}
+\indexentry{main.py@{main.py}!copy\_board@{copy\_board}|hyperpage}{6}
+\indexentry{copy\_board@{copy\_board}!main.py@{main.py}|hyperpage}{6}
+\indexentry{main.py@{main.py}!evaluate@{evaluate}|hyperpage}{6}
+\indexentry{evaluate@{evaluate}!main.py@{main.py}|hyperpage}{6}
+\indexentry{main.py@{main.py}!flips\_in\_direction@{flips\_in\_direction}|hyperpage}{7}
+\indexentry{flips\_in\_direction@{flips\_in\_direction}!main.py@{main.py}|hyperpage}{7}
+\indexentry{main.py@{main.py}!get\_actions@{get\_actions}|hyperpage}{7}
+\indexentry{get\_actions@{get\_actions}!main.py@{main.py}|hyperpage}{7}
+\indexentry{main.py@{main.py}!get\_flips@{get\_flips}|hyperpage}{8}
+\indexentry{get\_flips@{get\_flips}!main.py@{main.py}|hyperpage}{8}
+\indexentry{main.py@{main.py}!get\_move@{get\_move}|hyperpage}{8}
+\indexentry{get\_move@{get\_move}!main.py@{main.py}|hyperpage}{8}
+\indexentry{main.py@{main.py}!make\_start\_board@{make\_start\_board}|hyperpage}{9}
+\indexentry{make\_start\_board@{make\_start\_board}!main.py@{main.py}|hyperpage}{9}
+\indexentry{main.py@{main.py}!on\_board@{on\_board}|hyperpage}{9}
+\indexentry{on\_board@{on\_board}!main.py@{main.py}|hyperpage}{9}
+\indexentry{main.py@{main.py}!opponent@{opponent}|hyperpage}{10}
+\indexentry{opponent@{opponent}!main.py@{main.py}|hyperpage}{10}
+\indexentry{main.py@{main.py}!random\_move@{random\_move}|hyperpage}{10}
+\indexentry{random\_move@{random\_move}!main.py@{main.py}|hyperpage}{10}
+\indexentry{main.py@{main.py}!WIN\_SCORE@{WIN\_SCORE}|hyperpage}{11}
+\indexentry{WIN\_SCORE@{WIN\_SCORE}!main.py@{main.py}|hyperpage}{11}
