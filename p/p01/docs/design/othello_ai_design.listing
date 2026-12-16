@@ -1,0 +1,20 @@
+def alphabeta(board, turn, me, depth, alpha, beta):
+    if no legal moves for turn:
+        if no legal moves for opponent:          # game over
+            return +WIN_SCORE, -WIN_SCORE or 0
+        return alphabeta(board, opponent, me, depth, alpha, beta)   # pass
+    if depth == 0:
+        return evaluate(board, me)
+    if turn == me:                                # MAX
+        value = -inf
+        for each move:
+            value = max(value, alphabeta(child, ..., depth - 1, alpha, beta))
+            alpha = max(alpha, value)
+            if alpha >= beta: break               # beta cutoff
+    else:                                         # MIN
+        value = +inf
+        for each move:
+            value = min(value, alphabeta(child, ..., depth - 1, alpha, beta))
+            beta = min(beta, value)
+            if beta <= alpha: break               # alpha cutoff
+    return value

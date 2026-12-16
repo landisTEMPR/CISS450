@@ -1,0 +1,719 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertinus}
+\usepackage[varqu,scaled=0.95]{inconsolata}
+\usepackage{amsmath}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks=false,colorlinks=true]{hyperref}
+
+% ---------------------------------------------------------------- palette
+\definecolor{ink}{HTML}{000000}
+\definecolor{muted}{HTML}{555555}
+\definecolor{rule}{HTML}{BBBBBB}
+\definecolor{link}{HTML}{1A3A6B}
+\definecolor{board}{HTML}{2E8B57}
+\definecolor{warm}{HTML}{B45309}
+\definecolor{codebg}{HTML}{F5F5F5}
+
+\color{ink}
+\hypersetup{
+  linkcolor=link, filecolor=link, urlcolor=link, citecolor=link,
+  pdftitle={Othello AI: Design Document},
+  pdfauthor={Brysen Landis},
+  pdfsubject={CISS450 Project p01}
+}
+
+% ---------------------------------------------------------------- headings
+\setcounter{secnumdepth}{2}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 1ex}{1.2ex}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{2ex plus .8ex}{0.8ex}
+
+% ---------------------------------------------------------------- header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\itshape Othello AI: Design Document}
+\fancyhead[R]{\small\itshape CISS450 Project p01}
+\fancyfoot[C]{\small\thepage}
+
+% ---------------------------------------------------------------- lists, spacing
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------------------------------------------------------------- code
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{muted},
+  backgroundcolor=\color{codebg},
+  frame=none, framesep=0pt,
+  xleftmargin=10pt, xrightmargin=10pt,
+  aboveskip=0.9em, belowskip=0.6em,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  morekeywords={True,False,None}
+}
+\lstset{style=py}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcblisting{pycode}{
+  listing only, colback=codebg, colframe=rule, boxrule=0.4pt, sharp corners,
+  left=8pt, right=8pt, top=4pt, bottom=4pt, before skip=0.8em, after skip=0.8em,
+  listing options={style=py, backgroundcolor=, xleftmargin=0pt, xrightmargin=0pt,
+    aboveskip=0pt, belowskip=0pt}}
+
+% ---------------------------------------------------------------- notes
+\newtcolorbox{keyidea}[1][Note]{
+  enhanced, colback=white, colframe=ink, boxrule=0.4pt, sharp corners,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, coltitle=ink,
+  attach title to upper={.\ }, title={#1}}
+\newtcolorbox{caution}[1][Caution]{
+  enhanced, colback=white, colframe=ink, boxrule=0.4pt, sharp corners,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, coltitle=ink,
+  attach title to upper={.\ }, title={#1}}
+
+% ---------------------------------------------------------------- links into the API reference
+% build_docs.py writes apilinks.tex from the Doxygen output: one
+% \apientry{name}{anchor}{page}{signature}{brief} per documented symbol.
+\makeatletter
+\newcommand{\apifile}{api_reference.pdf}
+\newcommand{\apientry}[5]{%
+  \csdef{apilbl@#1}{#2}\csdef{apipg@#1}{#3}%
+  \csdef{apisig@#1}{#4}\csdef{apibrief@#1}{#5}}
+\newcommand{\apilink}[2]{% #1 = name, #2 = link text
+  \ifcsdef{apilbl@#1}
+    {\edef\@apiurl{\apifile\#\csuse{apilbl@#1}}%
+     \expandafter\href\expandafter{\@apiurl}{#2}}
+    {#2}}
+% Inline mention: get_flips()
+\newcommand{\api}[1]{\apilink{#1}{\texttt{\detokenize{#1}()}}}
+% Inline mention of a constant or class: WIN_SCORE
+\newcommand{\apiname}[1]{\apilink{#1}{\texttt{\detokenize{#1}}}}
+% Name with page number, for "See the API Reference" lines
+\newcommand{\apichip}[1]{%
+  \apilink{#1}{\texttt{\detokenize{#1}}~(p.\,\csuse{apipg@#1})}}
+\newcommand{\seeapi}[1]{%
+  \par\smallskip\noindent
+  {\small\textit{See the API Reference:}\ \def\apisep{}%
+   \forcsvlist{\apichip@sp}{#1}.}\par\medskip}
+\newcommand{\apichip@sp}[1]{\apisep\apichip{#1}\def\apisep{; }}
+\newcommand{\plaintoc}{\@starttoc{toc}}
+\makeatother
+\InputIfFileExists{apilinks.tex}{}{\typeout{apilinks.tex missing: run build_docs.py}}
+
+% ---------------------------------------------------------------- board drawing helpers
+\tikzset{
+  sq/.style={fill=board!85, draw=board!55!black, line width=0.4pt},
+  bpiece/.style={circle, fill=ink, draw=ink, minimum size=0.74cm, inner sep=0pt},
+  wpiece/.style={circle, fill=white, draw=ink!70, line width=0.6pt, minimum size=0.74cm, inner sep=0pt},
+  maxn/.style={regular polygon, regular polygon sides=3, draw=ink, line width=0.7pt,
+    fill=white, inner sep=1pt, minimum size=1cm, font=\small},
+  minn/.style={regular polygon, regular polygon sides=3, shape border rotate=180, draw=ink,
+    line width=0.7pt, fill=black!12, inner sep=1pt, minimum size=1cm, font=\small},
+  leaf/.style={rectangle, draw=ink!70, minimum size=0.6cm, font=\small},
+  cut/.style={leaf, draw=muted!60, dashed, text=muted!80},
+  stage/.style={rectangle, draw=ink, fill=white, line width=0.6pt,
+    minimum height=1.05cm, text width=2.35cm, align=center, font=\small},
+}
+
+% ================================================================= document
+\begin{document}
+
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\large CISS450\par}
+{\large Project p01\par}
+\vspace{4cm}
+\rule{\linewidth}{0.8pt}\par
+\vspace{0.8em}
+{\Huge\bfseries Othello AI\par}
+\vspace{0.6em}
+{\Large Design Document\par}
+\vspace{0.6em}
+\rule{\linewidth}{0.8pt}\par
+\vspace{4cm}
+{\Large Brysen Landis\par}
+\vspace{0.8em}
+{\large December 2026\par}
+\vfill
+{\small Companion document: \href{\apifile}{API Reference} (\texttt{api\_reference.pdf})\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- contents
+\setcounter{page}{2}
+{\hypersetup{linkcolor=ink}\tableofcontents}
+
+\vspace{1.5em}
+\begin{keyidea}[How the two documents fit together]
+This document explains \emph{how} the AI works and \emph{why} it is built
+this way. The \href{\apifile}{API Reference} is the Doxygen output for
+\texttt{main.py}, with one entry per function giving its parameters and
+return value.
+
+Every function named here, like \api{get_move}, links to its entry in the
+reference. Each section ends with a \emph{See the API Reference} line
+that lists the functions it covers and their page numbers.
+Appendix~\ref{app:api} summarizes the whole API on one page.
+Keep both PDFs in the same folder so the links work.
+\end{keyidea}
+
+\newpage
+% ================================================================= 1
+\section{The Problem}
+
+The tournament website imports \texttt{main.py} and calls one function per turn:
+\begin{pycode}
+get_move(board_size, board_state, turn, time_left, opponent_time_left)
+\end{pycode}
+It must return a legal move as \code{[row, col]}, or \code{None} when the
+AI has no legal move and must pass.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\bfseries}p{3.2cm}X@{}}
+\toprule
+One file        & Pure Python 2.7, standard library only. \\
+Any board size  & Games run on 6$\times$6, 8$\times$8, 10$\times$10 and other even sizes. Nothing can assume 8$\times$8. \\
+A clock         & Each player has one time budget for the whole game (\code{time\_left}, in milliseconds). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Othello is a two-player, zero-sum, deterministic game of perfect
+information. Every position has a correct value, and the standard tool for
+finding moves in a game like this is \textbf{adversarial search}.
+Figure~\ref{fig:pipeline} shows how the pieces of \texttt{main.py} fit
+together. The sections that follow go through it from left to right.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=0.55cm, >={Stealth[length=2.2mm]}]
+  \node[stage] (gen)  {\textbf{Generate}\\[-1pt]{\footnotesize legal moves}};
+  \node[stage, right=of gen] (apply) {\textbf{Apply}\\[-1pt]{\footnotesize each move}};
+  \node[stage, right=of apply] (search) {\textbf{Search}\\[-1pt]{\footnotesize alpha-beta, 2 ply}};
+  \node[stage, right=of search] (eval) {\textbf{Evaluate}\\[-1pt]{\footnotesize leaf positions}};
+  \draw[->, ink, thick] (gen) -- (apply);
+  \draw[->, ink, thick] (apply) -- (search);
+  \draw[->, ink, thick] (search) -- (eval);
+  \draw[->, ink, thick] (eval.south) -- ++(0,-0.55) -| node[pos=0.25, below, font=\normalfont\footnotesize, text=muted]{best score wins: return \code{[row, col]}} (gen.south);
+  \foreach \n/\f in {gen/get\_actions, apply/apply\_action, search/alphabeta, eval/evaluate}
+    \node[above=2pt of \n, font=\ttfamily\scriptsize, text=muted] {\f()};
+\end{tikzpicture}
+\caption{One call to \texttt{get\_move()}. The function that does each stage is shown above it.}
+\label{fig:pipeline}
+\end{figure}
+
+\seeapi{get_move}
+
+% ================================================================= 2
+\section{Rules That Drive the Design}
+
+A move places a piece on an empty square. In each of the eight directions,
+if the new piece is followed by an unbroken run of opponent pieces that
+ends at one of the player's own pieces, the whole run flips. A move is
+legal \emph{only if it flips at least one piece}. A player with no legal
+move passes, and when neither player can move, the game ends and the
+player with more pieces wins.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.82, every node/.style={transform shape}]
+  \foreach \r in {0,...,4} \foreach \c in {0,...,5}
+    \draw[sq] (\c,-\r) rectangle ++(1,-1);
+  \node[wpiece] at (1.5,-1.5) {}; \node[wpiece] at (2.5,-1.5) {};
+  \node[bpiece] at (3.5,-1.5) {};
+  \node[wpiece] at (2.5,-2.5) {}; \node[bpiece] at (3.5,-3.5) {};
+  % new move
+  \node[bpiece] at (0.5,-1.5) {};
+  \draw[warm, line width=1.6pt] (0.5,-1.5) circle (0.46);
+  \draw[-{Stealth[length=3mm]}, warm, line width=1.4pt] (0.95,-1.5) -- (3.05,-1.5);
+  \draw[-{Stealth[length=3mm]}, muted, line width=1.1pt, dashed] (0.85,-1.85) -- (1.35,-2.35);
+  \draw[muted, line width=1.2pt] (1.3,-2.3) -- (1.7,-2.7) (1.7,-2.3) -- (1.3,-2.7);
+  % labels
+  \node[anchor=west, align=left, font=\normalfont\small] at (6.5,-1.5)
+    {\textbf{\color{warm}Right:} White, White, then Black.\\ Both White pieces flip.};
+  \node[anchor=west, align=left, font=\normalfont\small] at (6.5,-2.7)
+    {\textbf{\color{muted}Down-right:} the next square is empty,\\ so nothing flips that way.};
+\end{tikzpicture}
+\caption{Black plays at row~1, column~0. Each direction is walked like a ray until the run of White pieces ends.}
+\label{fig:ray}
+\end{figure}
+
+Two consequences shape the code:
+\begin{itemize}
+  \item \textbf{Legality and flipping are the same computation.} The list
+        of pieces a move would flip also says whether the move is legal:
+        the move is legal exactly when the list is non-empty.
+  \item \textbf{Passes are not moves.} The search has to handle a player
+        with no moves without treating it as the end of the game.
+\end{itemize}
+
+% ================================================================= 3
+\section{Board Representation}
+
+A board is a list of lists of one-character strings: \code{'B'},
+\code{'W'} or \code{' '}. The size $n$ is read from the board itself, so
+the same code plays every size.
+
+\begin{keyidea}[Boards are immutable during search]
+\api{apply_action} never changes its input. It calls \api{copy_board}
+and returns a new board. That costs an $O(n^2)$ copy per move, but no
+move ever has to be undone, and one branch of the search can never see
+changes made by another.
+\end{keyidea}
+
+The eight directions are stored once in \apiname{DIRECTIONS} as
+\code{(row\_change, col\_change)} pairs, so one loop handles every
+direction instead of eight copies of the same code.
+
+\seeapi{copy_board, apply_action, DIRECTIONS}
+
+% ================================================================= 4
+\section{Move Generation}
+
+Move generation is built in three layers, each calling the one below it:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\toprule
+\textnormal{\small\bfseries Function} & \textnormal{\small\bfseries Job} & \textnormal{\small\bfseries Cost} \\
+\midrule
+\api{flips_in_direction} & Walk one ray and collect a capturable run & $O(n)$ \\
+\api{get_flips}          & Combine the 8 rays for one square           & $O(8n)$ \\
+\api{get_actions}        & Try every square on the board                & $O(8n^3)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\api{flips_in_direction} steps in direction $(\Delta r, \Delta c)$ while
+the square holds an opponent piece, remembering each one. When the walk
+stops, the run counts only if it is non-empty \emph{and} the stopping
+square holds the player's own piece.
+
+\begin{caution}[Edge wrap-around]
+The \api{on_board} check on every step stops a run from wrapping around
+the edge of the board. Without it, a run that reaches the last column
+would be captured by a piece on the far side. One of the self-tests
+checks exactly this case (Section~\ref{sec:testing}).
+\end{caution}
+
+Because a move is legal exactly when it flips something, \api{get_actions}
+keeps a square when \api{get_flips} returns a non-empty list, and
+\api{apply_action} uses the same list to flip the pieces.
+
+\seeapi{flips_in_direction, get_flips, get_actions, on_board}
+
+% ================================================================= 5
+\section{Searching the Game Tree}
+
+\subsection{Minimax}
+
+The AI looks ahead by building a game tree. The root is the current
+position and each edge is a legal move. The levels alternate between the
+AI (\textnormal{MAX}) and the opponent (\textnormal{MIN}). \textnormal{MAX} wants the
+highest score, and \textnormal{MIN} is assumed to play perfectly. The value of
+a position $s$ searched to depth $d$ is
+\[
+V(s,d) =
+\begin{cases}
+\mathrm{Eval}(s) & d = 0 \text{ or } s \text{ is terminal,} \\[2pt]
+\max\limits_{a \in A(s)} V(\mathrm{Result}(s,a),\, d-1) & \textnormal{MAX} \text{ to move,} \\[2pt]
+\min\limits_{a \in A(s)} V(\mathrm{Result}(s,a),\, d-1) & \textnormal{MIN} \text{ to move,}
+\end{cases}
+\]
+where $A$ is \api{get_actions}, $\mathrm{Result}$ is \api{apply_action}
+and $\mathrm{Eval}$ is \api{evaluate}.
+
+Plain minimax visits every node: $O(b^d)$ positions for branching factor
+$b$ and depth $d$. Othello averages about 7 legal moves per turn on
+8$\times$8 and 9 on 10$\times$10 (Section~\ref{sec:results}), so each
+extra ply multiplies the work by roughly ten.
+
+\subsection{Alpha-Beta Pruning}
+
+Alpha-beta returns \emph{exactly} the same value as minimax but skips
+branches that cannot change the answer. It carries two bounds down the
+tree:
+\begin{itemize}
+  \item $\alpha$: the best score \textnormal{MAX} is already guaranteed on
+        the current path. It only rises.
+  \item $\beta$: the best (lowest) score \textnormal{MIN} is already
+        guaranteed on the current path. It only falls.
+\end{itemize}
+As soon as $\alpha \ge \beta$ at a node, its remaining children are
+skipped. One player already has a better option elsewhere, so this node
+will never be reached in real play.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+    level distance=1.45cm,
+    level 1/.style={sibling distance=4cm},
+    level 2/.style={sibling distance=1.15cm},
+    edge from parent/.style={draw=ink!50, line width=0.5pt}]
+  \node[maxn] {3}
+    child { node[minn] {3}
+      child { node[leaf] {3} }
+      child { node[leaf] {12} }
+      child { node[leaf] {8} } }
+    child { node[minn] {$\le$2}
+      child { node[leaf] {2} }
+      child { node[cut] {4} edge from parent[draw=muted!60, dashed] }
+      child { node[cut] {6} edge from parent[draw=muted!60, dashed] } }
+    child { node[minn] {2}
+      child { node[leaf] {14} }
+      child { node[leaf] {5} }
+      child { node[leaf] {2} } };
+  \node[maxn, minimum size=0.55cm, font=\tiny] at (6.6,0.15) {};
+  \node[anchor=west, font=\normalfont\footnotesize] at (6.95,0.05) {MAX (the AI)};
+  \node[minn, minimum size=0.55cm, font=\tiny] at (6.6,-0.55) {};
+  \node[anchor=west, font=\normalfont\footnotesize] at (6.95,-0.6) {MIN (opponent)};
+  \node[cut, minimum size=0.4cm, font=\tiny] at (6.6,-1.2) {};
+  \node[anchor=west, font=\normalfont\footnotesize] at (6.95,-1.2) {pruned};
+\end{tikzpicture}
+\caption{After the first branch, \textnormal{MAX} is guaranteed $\alpha = 3$.
+In the middle branch \textnormal{MIN} finds a 2, so that branch is worth at
+most 2 and can never beat 3. Leaves 4 and 6 are never evaluated. (Example
+from Russell and Norvig, \emph{AIMA}, Ch.~5.)}
+\label{fig:ab}
+\end{figure}
+
+\needspace{16\baselineskip}
+\api{alphabeta} follows this outline:
+\begin{pycode}
+def alphabeta(board, turn, me, depth, alpha, beta):
+    if no legal moves for turn:
+        if no legal moves for opponent:          # game over
+            return +WIN_SCORE, -WIN_SCORE or 0
+        return alphabeta(board, opponent, me, depth, alpha, beta)   # pass
+    if depth == 0:
+        return evaluate(board, me)
+    if turn == me:                                # MAX
+        value = -inf
+        for each move:
+            value = max(value, alphabeta(child, ..., depth - 1, alpha, beta))
+            alpha = max(alpha, value)
+            if alpha >= beta: break               # beta cutoff
+    else:                                         # MIN
+        value = +inf
+        for each move:
+            value = min(value, alphabeta(child, ..., depth - 1, alpha, beta))
+            beta = min(beta, value)
+            if beta <= alpha: break               # alpha cutoff
+    return value
+\end{pycode}
+
+\begin{keyidea}[Move order decides how much is pruned]
+With the best move always searched first, alpha-beta visits about
+$O(b^{d/2})$ nodes (Knuth and Moore, 1975), which means twice the depth in
+the same time. In the worst order it saves nothing. \api{get_actions}
+returns moves in row-major order, which is effectively random, so this AI
+sits somewhere in between.
+\end{keyidea}
+
+\subsection{Passes and the End of the Game}
+
+Othello has two cases that textbook minimax does not:
+\begin{itemize}
+  \item \textbf{Pass.} If the player to move has no legal move but the
+        opponent does, the search calls itself for the opponent
+        \emph{without} lowering the depth. A pass is not a real move, so
+        it should not use up lookahead.
+  \item \textbf{Game over.} If neither player can move, the result is
+        known exactly. The search returns \apiname{WIN_SCORE}
+        (1{,}000{,}000) for a win, $-$\apiname{WIN_SCORE} for a loss and
+        0 for a tie. That is larger than any piece difference, so a
+        certain win beats every heuristic score.
+\end{itemize}
+Both checks happen \emph{before} the depth test, so a finished game is
+always scored as a win or a loss, never by the heuristic.
+
+\seeapi{alphabeta, WIN_SCORE, SearchTimeout}
+
+% ================================================================= 6
+\section{Evaluation Function}
+
+When the search reaches depth 0 it has to estimate how good the position
+is. \api{evaluate} uses the piece difference:
+\[
+\mathrm{Eval}(s) = (\text{AI pieces}) - (\text{opponent pieces}).
+\]
+It is fast, needs no tuning and works on any board size.
+
+\begin{caution}[Why piece count is a weak signal]
+In the middle game, the piece count predicts the final result poorly. A
+player can be far ahead in pieces and still lose, because those pieces
+can all be flipped back later. Improving this function is the first item
+in Section~\ref{sec:future}.
+\end{caution}
+
+\seeapi{evaluate}
+
+% ================================================================= 7
+\section{Choosing the Move}
+
+\api{get_move} ties everything together:
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em]
+  \item Generate the legal moves. If there are none, return \code{None}
+        (pass). If there is exactly one, return it without searching.
+  \item For each move, apply it and score the resulting board with
+        \api{alphabeta}, opponent to move, at depth 2. With the move
+        itself, that is a 3-ply lookahead.
+  \item Return the move with the highest score. On a tie, the first move
+        in row-major order wins.
+\end{enumerate}
+
+\seeapi{get_move, alphabeta}
+
+% ================================================================= 8
+\section{Measured Results}
+\label{sec:results}
+
+All numbers were measured with this \texttt{main.py} under Python 3.14 on a
+desktop PC. The tournament server runs Python 2.7 on different hardware,
+so its absolute times will differ, but the node counts and ratios do not
+depend on the machine.
+
+\subsection{Pruning: minimax vs.\ alpha-beta}
+
+Both searches ran from the same five 8$\times$8 middle-game positions (12
+random moves after the start), and the results were averaged. In every
+case both returned the \textbf{same value}, which confirms that pruning
+never changes the answer.
+
+\begin{center}
+\begin{tabular}{@{}c rr r rr@{}}
+\toprule
+& \multicolumn{2}{c}{\textnormal{\small\bfseries Nodes visited}} & & \multicolumn{2}{c}{\textnormal{\small\bfseries Time}} \\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+\textnormal{\small\bfseries Depth} & \textnormal{\small Minimax} & \textnormal{\small Alpha-beta} & \textnormal{\small\bfseries Saved} & \textnormal{\small Minimax} & \textnormal{\small Alpha-beta} \\
+\midrule
+1 & 8      & 8     & 0.0\%  & 0.001\,s & 0.001\,s \\
+2 & 63     & 33    & 47.2\% & 0.005\,s & 0.003\,s \\
+3 & 561    & 158   & 71.8\% & 0.046\,s & 0.013\,s \\
+4 & 5{,}368  & 628   & 88.3\% & 0.429\,s & 0.050\,s \\
+5 & 53{,}715 & 2{,}554 & \textbf{95.2\%} & 4.539\,s & 0.217\,s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+    width=0.82\linewidth, height=5.6cm,
+    xlabel={Search depth (plies)}, ylabel={Nodes visited},
+    xtick={1,2,3,4,5}, ymin=4, ymax=1e5,
+    axis lines=left, axis line style={draw=muted},
+    tick style={draw=muted}, tick label style={font=\normalfont\footnotesize},
+    label style={font=\normalfont\small},
+    ymajorgrids, grid style={draw=rule},
+    legend pos=north west, legend cell align=left,
+    legend style={draw=none, fill=none, font=\normalfont\footnotesize}]
+  \addplot[mark=square*, muted, thick, dashed, mark size=2pt]
+    coordinates {(1,8) (2,63) (3,561) (4,5368) (5,53715)};
+  \addlegendentry{Minimax}
+  \addplot[mark=*, ink, very thick, mark size=2.2pt]
+    coordinates {(1,8) (2,33) (3,158) (4,628) (5,2554)};
+  \addlegendentry{Alpha-beta}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Nodes visited per search (log scale). Minimax grows about
+$10\times$ per ply and alpha-beta about $4\times$, so the gap widens with
+depth.}
+\label{fig:prune}
+\end{figure}
+
+The savings grow with depth because a cutoff high in the tree removes a
+whole subtree. At depth 5, alpha-beta is about \textbf{21 times faster}
+than plain minimax. It finishes depth 5 in less time than minimax needs
+for depth 4.
+
+\subsection{Playing strength against a random player}
+
+The AI (fixed 3-ply search) played complete games against an opponent that
+picks a random legal move, alternating colors each game.
+
+\begin{center}
+\small
+\begin{tabular}{@{}c c rrr r r rr@{}}
+\toprule
+\textnormal{\bfseries Board} & \textnormal{\bfseries Games} & \textnormal{W} & \textnormal{L} & \textnormal{T} & \textnormal{\bfseries Win rate} & \textnormal{\bfseries Margin} & \textnormal{Avg/move} & \textnormal{Max/move} \\
+\midrule
+6$\times$6   & 40 & 31 & 8 & 1 & 78\% & +12.6 & 0.004\,s & 0.020\,s \\
+8$\times$8   & 40 & 33 & 6 & 1 & \textbf{83\%} & +18.9 & 0.016\,s & 0.089\,s \\
+10$\times$10 & 10 & 8  & 2 & 0 & 80\% & +25.4 & 0.048\,s & 0.429\,s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyidea}[What the results say]
+\begin{itemize}[leftmargin=1.1em]
+  \item \textbf{The search works.} The AI beats random play about four
+        times in five and wins by a wide margin on every board size.
+  \item \textbf{The evaluation is the weak point.} The AI still loses about
+        one game in five to an opponent with no strategy at all. A fixed
+        depth with piece counting is greedy: it grabs pieces now and gives
+        away corners and edges later.
+  \item \textbf{The clock is barely used.} A few hundredths of a second
+        per move leaves almost all of the time budget unspent. Iterative
+        deepening would turn that spare time into deeper search.
+\end{itemize}
+\end{keyidea}
+
+% ================================================================= 9
+\section{Testing}
+\label{sec:testing}
+
+Running \code{python main.py} runs the self-tests in the \code{\_\_main\_\_}
+block. Each test targets a specific way the code could fail:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textnormal{\small\bfseries Test} & \textnormal{\small\bfseries What it guards against} \\
+\midrule
+\api{opponent}, both colors              & A swapped color making the AI play for the wrong side \\
+\api{flips_in_direction}: capture        & A real capture not being found \\
+\api{flips_in_direction}: off the board  & A run that ends at the edge being captured \\
+\api{flips_in_direction}: diagonal       & A run with no closing piece being captured \\
+\api{get_actions} on 8$\times$8 opening  & Anything but the 4 standard opening moves \\
+No wrap-around (6$\times$6)              & A run continuing onto the next row \\
+\api{apply_action}                       & The piece not placed, pieces not flipped, or the input board changed \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\api{make_start_board} builds the test positions and \api{check} prints
+each result.
+
+\seeapi{make_start_board, check, random_move}
+
+% ================================================================= 10
+\section{Limitations and Future Work}
+\label{sec:future}
+
+In order of expected impact:
+
+\newcommand{\impact}[1]{\hfill{\small\itshape (#1)}}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=0.5em]
+  \item \textbf{Better evaluation.}\impact{Strength}\\
+        Add positional weights (corners are very strong, squares next to
+        an empty corner are dangerous), mobility (my legal moves minus the
+        opponent's), frontier pieces, and weights that shift between the
+        opening, middle game and endgame.
+  \item \textbf{Iterative deepening with time management.}\impact{Strength}\\
+        Search depth 1, 2, 3, \ldots{} until a per-move budget taken from
+        \code{time\_left} runs out, and keep the best move from the
+        deepest finished search. \apiname{SearchTimeout} and the
+        \code{deadline} parameter of \api{alphabeta} are already in place
+        for this.
+  \item \textbf{Root pruning.}\impact{Speed}\\
+        \api{get_move} gives each root move a full $(-\infty, \infty)$
+        window. Passing the best score so far as $\alpha$ allows cutoffs
+        at the root as well.
+  \item \textbf{Move ordering.}\impact{Speed}\\
+        Search corners first, then the best move from the previous
+        iteration, to bring pruning closer to the $O(b^{d/2})$ best case.
+  \item \textbf{Exact endgame.}\impact{Strength}\\
+        With few empty squares left, search to the end of the game and
+        score wins as \apiname{WIN_SCORE}${}+{}$piece difference, so
+        the AI also maximizes its winning margin.
+  \item \textbf{Faster move generation.}\impact{Speed}\\
+        Skip move generation at depth-0 leaves, and stop \api{get_flips}
+        at the first capture when only legality is needed.
+\end{enumerate}
+
+% ================================================================= references
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2em]
+  \item S.~Russell and P.~Norvig, \emph{Artificial Intelligence: A Modern
+        Approach}, 4th ed., Ch.~5, ``Adversarial Search and Games.''
+        Pearson, 2020.
+  \item D.~E.~Knuth and R.~W.~Moore, ``An analysis of alpha-beta
+        pruning,'' \emph{Artificial Intelligence} 6(4), pp.~293--326, 1975.
+\end{enumerate}
+
+% ================================================================= appendix
+\newpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{API at a Glance}
+\label{app:api}
+
+Every public symbol in \texttt{main.py}, grouped by layer. The signatures
+and one-line descriptions are taken from the
+\href{\apifile}{API Reference}. Click a name to open its full entry.
+
+\newcommand{\apirow}[1]{%
+  \apilink{#1}{\texttt{\textbf{\detokenize{#1}}}}%
+  \ifcsempty{apisig@#1}{}{\,{\ttfamily\small\color{muted}(\csuse{apisig@#1})}}%
+  & \csuse{apibrief@#1} & \apilink{#1}{\textnormal{\small\csuse{apipg@#1}}} \\}
+\newcommand{\apigroup}[1]{%
+  \multicolumn{3}{@{}l}{\rule{0pt}{1.5em}\normalfont\small\itshape #1} \\[1pt]}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textnormal{\bfseries Symbol} & \textnormal{\bfseries Description} & \textnormal{\bfseries Page} \\
+\midrule
+\apigroup{Entry Point}
+\apirow{get_move}
+\apigroup{Search}
+\apirow{alphabeta}
+\apirow{evaluate}
+\apirow{WIN_SCORE}
+\apirow{SearchTimeout}
+\apigroup{Move Generation}
+\apirow{get_actions}
+\apirow{get_flips}
+\apirow{flips_in_direction}
+\apirow{DIRECTIONS}
+\apigroup{Board Helpers}
+\apirow{apply_action}
+\apirow{copy_board}
+\apirow{on_board}
+\apirow{opponent}
+\apigroup{Testing}
+\apirow{random_move}
+\apirow{make_start_board}
+\apirow{check}
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
